@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Dex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/824/824565.png">
+</head>
+<body>
+
+<div class="device">
+  <div class="device-top">
+    <div class="led" id="led"></div>
+    <div class="brand">VOICE DEX &mdash; SAY A NAME</div>
+  </div>
+
+  <div class="screen">
+    <div class="idle-state" id="idleState">
+      <div class="prompt-font">READY</div>
+      <small>tap the mic and ask about a Pok&eacute;mon<br>or type below</small>
+    </div>
+
+    <!-- Stats view (Side-by-Side Modern Dashboard) -->
+    <div class="result" id="statsResult">
+      <div class="name-row">
+        <div class="pkmn-name" id="pName">&mdash;</div>
+        <div class="pkmn-id" id="pId">#000</div>
+      </div>
+      
+      <div class="dashboard-layout">
+        <div class="dash-left">
+          <div class="sprite-box">
+            <img id="pSprite" src="" alt="Pokemon Sprite">
+          </div>
+          <div class="types" id="pTypes"></div>
+
+          <div class="section-label">Weaknesses</div>
+          <div class="weak-list" id="pWeak"></div>
+
+          <div class="section-label">Abilities</div>
+          <div class="ability-list" id="pAbilities"></div>
+        </div>
+        
+        <div class="dash-right">
+          <div class="stats-container-box">
+            <div id="pStats"></div>
+            <div class="stat-row bst-row-dashboard">
+              <span class="stat-name">TOTAL</span>
+              <span class="stat-bar-track"><span class="stat-bar-fill bst-fill" id="pTotalBar" style="width: 0%"></span></span>
+              <span class="stat-val" id="pBST">000</span>
+            </div>
+          </div>
+
+          <!-- Relocated Evolution Chain underneath the stats block -->
+          <div class="section-label" style="margin-top: 16px;">Evolution Chain</div>
+          <div id="pEvolutions" class="evolution-container-box"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Move check view: "can X learn Y by TM" -->
+    <div class="result" id="moveCheckResult">
+      <div class="verdict" id="moveVerdict">&mdash;</div>
+      <div class="detail-line" id="moveDetail"></div>
+    </div>
+
+    <!-- Move list view: "X's moves" -->
+    <div class="result" id="moveListResult">
+      <div class="name-row">
+        <div class="pkmn-name" id="mlName">&mdash;</div>
+        <div class="pkmn-id" id="mlMeta"></div>
+      </div>
+      <div class="section-label" id="mlSectionLabel">Level-Up Moves</div>
+      <div class="move-table" id="mlTable"></div>
+    </div>
+
+    <!-- Move Detail View -->
+    <div class="result" id="moveInfoResult">
+      <div class="name-row">
+        <div class="pkmn-name" id="miName">&mdash;</div>
+        <div class="pkmn-id" id="miType">TYPE</div>
+      </div>
+      <div class="stat-row" style="margin-top:15px;">
+        <div>PWR: <span id="miPower" style="color:var(--phosphor)">---</span></div>
+        <div>PP: <span id="miPP" style="color:var(--amber)">---</span></div>
+        <div>CAT: <span id="miClass" style="color:var(--text)">---</span></div>
+      </div>
+      <div class="section-label">Description</div>
+      <div class="detail-line" id="miDesc" style="font-size:11px; min-height:60px;">&mdash;</div>
+    </div>
+
+    <div class="error-msg result" id="errorMsg"></div>
+  </div>
+
+  <div class="controls">
+    <button class="mic-btn" id="micBtn" title="Tap to speak">
+      <span class="mic-icon">&#127908;</span>
+    </button>
+    <input class="text-input" id="textInput" placeholder="or type a question..." />
+  </div>
+
+  <div class="hands-free-row">
+    <label class="switch">
+      <input type="checkbox" id="wakeToggle">
+      <span class="slider"></span>
+    </label>
+    <span class="hands-free-label" id="handsFreeLabel">Hands-free &mdash; say "Pokedex" to activate</span>
+  </div>
+
+  <div class="status-line" id="statusLine">&nbsp;</div>
+  <div class="history" id="history"></div>
+  <div class="unsupported" id="unsupported" style="display:none;">
+    Voice input isn't supported in this browser &mdash; try Chrome, or just type your question.
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
